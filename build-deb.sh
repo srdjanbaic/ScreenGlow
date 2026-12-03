@@ -36,7 +36,8 @@ Maintainer: srdjanbaic
 Depends: python3, python3-pyqt6, python3-pynput, ffmpeg, pulseaudio-utils, x11-xserver-utils
 Description: Screen recorder with cursor highlight
  ScreenGlow is a desktop screen recording application
- featuring microphone recording and visual cursor effects.
+ supporting microphone and system audio recording,
+ with visual cursor highlighting and mouse click effects.
 CONTROL
 
 dpkg-deb --build --root-owner-group "$BUILD" \
