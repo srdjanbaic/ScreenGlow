@@ -22,7 +22,7 @@ from PyQt6.QtWidgets import (
 )
 
 APP_NAME = "ScreenGlow"
-APP_VERSION = "3.1.0"
+APP_VERSION = "3.2.0"
 CONFIG_ORG = "ScreenGlow"
 CONFIG_APP = "ScreenGlow"
 
@@ -50,12 +50,22 @@ def get_display_size():
 def get_audio_sources():
     out = run_text(["pactl", "list", "short", "sources"])
     sources = []
+
     for line in out.splitlines():
         parts = line.split()
-        if len(parts) >= 2 and not parts[1].endswith(".monitor"):
-            sources.append((parts[1], parts[1]))
+        if len(parts) >= 2:
+            device = parts[1]
+
+            if device.endswith(".monitor"):
+                label = f"System audio ({device})"
+            else:
+                label = f"Microphone ({device})"
+
+            sources.append((label, device))
+
     if not sources:
-        sources = [("default", "Default microphone")]
+        sources = [("Default audio input", "default")]
+
     return sources
 
 
@@ -308,7 +318,7 @@ class ScreenGlow(QMainWindow):
         row.addWidget(self.fps_combo, 1)
         rec_layout.addLayout(row)
 
-        self.audio_check = QCheckBox("Record microphone audio")
+        self.audio_check = QCheckBox("Record audio (microphone / system)")
         self.audio_check.setChecked(False)
         self.audio_combo = QComboBox()
         self.refresh_audio_btn = QPushButton("↻")

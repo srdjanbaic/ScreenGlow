@@ -1,5 +1,7 @@
 # ScreenGlow
 
+**Current version: 3.2.0**
+
 **ScreenGlow** is a desktop screen recording application for Linux, featuring visual cursor highlighting and mouse click effects.
 
 ## Features
@@ -7,7 +9,9 @@
 - Desktop screen recording with FFmpeg
 - Multiple recording resolutions
 - 15, 30 and 60 FPS recording options
-- Microphone and audio source selection
+- Microphone audio recording
+- System audio recording via PulseAudio monitor sources
+- Audio source selection
 - Customizable cursor halo effect
 - Animated left and right mouse click effects
 - Adjustable cursor effect color, size, intensity and speed
@@ -33,7 +37,7 @@ Download the latest `.deb` package from the GitHub Releases page.
 
 Install it with:
 
-    sudo apt install ./screenglow_3.1.0_all.deb
+    sudo apt install ./screenglow_3.2.0_all.deb
 
 Launch ScreenGlow:
 

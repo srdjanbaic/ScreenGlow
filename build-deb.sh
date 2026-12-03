@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-VERSION="3.1.0"
+VERSION="3.2.0"
 PACKAGE="screenglow"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$ROOT/build/$PACKAGE"
